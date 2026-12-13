@@ -1,1 +1,121 @@
+/* PREMIUM GLASS EFFECT */
 
+.container {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 20px 80px rgba(0, 0, 0, 0.35),
+        0 0 60px rgba(0, 195, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    transition: box-shadow 0.4s ease;
+}
+
+.container:hover {
+    box-shadow:
+        0 25px 100px rgba(0, 0, 0, 0.45),
+        0 0 80px rgba(0, 195, 255, 0.15);
+}
+
+/* ANIMATED GRADIENT TITLE */
+
+h1 {
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #6ee7ff,
+        #a78bfa,
+        #ffffff
+    );
+
+    background-size: 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: premiumShine 7s linear infinite;
+}
+
+@keyframes premiumShine {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 300% 50%;
+    }
+}
+
+/* FLOATING CARD ANIMATION */
+
+.stat,
+.stat-card,
+.card {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.stat:hover,
+.stat-card:hover,
+.card:hover {
+    transform: translateY(-8px) scale(1.03);
+
+    border-color: rgba(0, 212, 255, 0.6);
+
+    box-shadow:
+        0 15px 35px rgba(0, 212, 255, 0.15);
+}
+
+/* SOFT AMBIENT LIGHT */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 30%,
+            rgba(0, 180, 255, 0.08),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 80% 70%,
+            rgba(130, 70, 255, 0.1),
+            transparent 50%
+        );
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .container {
+        width: 94%;
+        padding: 28px 18px;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 9vw, 3rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    h1 {
+        animation: none;
+    }
+
+    .stat,
+    .stat-card,
+    .card {
+        transition: none;
+    }
+}
