@@ -3,638 +3,189 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DO NOT OPEN!!</title>
+<meta name="theme-color" content="#050816">
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+<title>DO NOT OPEN!! | MHRFKSTORE Management</title>
 
-body{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:#091017;
-    color:#f1f5f9;
-    font-family:'Segoe UI',sans-serif;
-    overflow:hidden;
-    position:relative;
-    perspective:1000px;
-}
+<meta name="description" content="MTT Management. Something extraordinary is coming.">
 
-/* PARTICLE */
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-#bg-canvas{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    z-index:0;
-}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-/* CURSOR GLOW */
+<link rel="stylesheet" href="style.css">
 
-#cursor-glow{
-    position:fixed;
-    width:320px;
-    height:320px;
-    border-radius:50%;
-    background:radial-gradient(
-        circle,
-        rgba(56,189,248,.15),
-        transparent 70%
-    );
-    transform:translate(-50%,-50%);
-    filter:blur(50px);
-    pointer-events:none;
-    z-index:0;
-}
-
-/* AMBIENT GLOW */
-
-.glow{
-    position:absolute;
-    width:420px;
-    height:420px;
-    border-radius:50%;
-    filter:blur(120px);
-    opacity:.35;
-    animation:moveGlow 10s ease-in-out infinite alternate;
-}
-
-.glow-1{
-    background:#0ea5e9;
-    top:10%;
-    left:15%;
-}
-
-.glow-2{
-    background:#6366f1;
-    bottom:10%;
-    right:15%;
-}
-
-/* CARD WRAPPER */
-
-.card-wrapper{
-    position:relative;
-    z-index:2;
-    width:100%;
-    max-width:620px;
-    border-radius:22px;
-    padding:2px;
-    overflow:hidden;
-    opacity:0;
-    animation:cardEntrance .8s forwards;
-    transform-style:preserve-3d;
-    transition:transform .15s ease;
-}
-
-.card-wrapper::before{
-    content:'';
-    position:absolute;
-    width:200%;
-    height:200%;
-    left:-50%;
-    top:-50%;
-    background:
-    conic-gradient(
-        transparent,
-        #38bdf8,
-        #818cf8,
-        transparent
-    );
-    animation:rotateBorder 5s linear infinite;
-}
-
-/* CARD */
-
-.card{
-    background:rgba(15,24,34,.88);
-    backdrop-filter:blur(16px);
-    padding:40px;
-    border-radius:20px;
-    text-align:center;
-    position:relative;
-    overflow:hidden;
-}
-
-.card::after{
-    content:'';
-    position:absolute;
-    top:0;
-    left:-100%;
-    width:60%;
-    height:100%;
-    background:linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,.06),
-        transparent
-    );
-    transform:skewX(-25deg);
-    animation:shineSweep 6s infinite;
-}
-
-/* ORBIT */
-
-.orbit-ring{
-    position:absolute;
-    width:180px;
-    height:180px;
-    border-radius:50%;
-    border:1px solid rgba(56,189,248,.15);
-    left:50%;
-    top:50%;
-    transform:translate(-50%,-50%);
-    animation:spinRing 12s linear infinite;
-    filter:drop-shadow(0 0 15px #38bdf8);
-}
-
-/* STATUS */
-
-.badge{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    padding:7px 16px;
-    border-radius:999px;
-    background:rgba(56,189,248,.10);
-    border:1px solid rgba(56,189,248,.25);
-    color:#7dd3fc;
-    font-size:.8rem;
-    margin-bottom:22px;
-}
-
-.radar-dot{
-    width:8px;
-    height:8px;
-    background:#38bdf8;
-    border-radius:50%;
-    position:relative;
-}
-
-.radar-dot::after{
-    content:'';
-    position:absolute;
-    inset:-4px;
-    border:2px solid #38bdf8;
-    border-radius:50%;
-    animation:radarPing 1.8s infinite;
-}
-
-/* TITLE */
-
-.message{
-    font-size:2rem;
-    font-weight:700;
-    margin-bottom:15px;
-
-    background:linear-gradient(
-        90deg,
-        #fff,
-        #a5f3fc,
-        #fff
-    );
-
-    background-size:200% auto;
-    color:transparent;
-    -webkit-background-clip:text;
-    background-clip:text;
-
-    animation:textShimmer 5s linear infinite;
-}
-
-.eyes{
-    display:inline-block;
-    animation:lookAround 3s infinite;
-}
-
-/* TYPE */
-
-.subtext-box{
-    min-height:25px;
-    display:flex;
-    justify-content:center;
-    color:#94a3b8;
-}
-
-.cursor{
-    width:2px;
-    height:16px;
-    background:#38bdf8;
-    margin-left:4px;
-    animation:blink .8s infinite;
-}
-
-/* STATS */
-
-.stats{
-    margin-top:25px;
-    display:flex;
-    justify-content:center;
-    gap:15px;
-    flex-wrap:wrap;
-}
-
-.stat-item{
-    min-width:120px;
-    padding:12px;
-    border-radius:14px;
-    background:rgba(255,255,255,.03);
-    border:1px solid rgba(255,255,255,.08);
-    transition:.3s;
-}
-
-.stat-item:hover{
-    transform:translateY(-5px);
-    border-color:#38bdf8;
-    box-shadow:0 0 20px rgba(56,189,248,.2);
-}
-
-.stat-item span{
-    display:block;
-    font-size:20px;
-    margin-bottom:5px;
-}
-
-.stat-item strong{
-    display:block;
-}
-
-.stat-item small{
-    color:#94a3b8;
-}
-
-/* FOOTER */
-
-.footer-info{
-    margin-top:20px;
-    color:#64748b;
-    font-size:11px;
-    text-transform:uppercase;
-    letter-spacing:1px;
-}
-
-/* PROGRESS */
-
-.progress-track{
-    width:100%;
-    height:3px;
-    background:rgba(255,255,255,.05);
-    border-radius:999px;
-    margin-top:25px;
-    overflow:hidden;
-}
-
-.progress-bar{
-    width:35%;
-    height:100%;
-    background:linear-gradient(
-        90deg,
-        #38bdf8,
-        #818cf8
-    );
-    animation:indeterminate 2s infinite;
-}
-
-/* ANIMATION */
-
-@keyframes moveGlow{
-    from{
-        transform:translate(0,0);
-    }
-    to{
-        transform:translate(40px,-30px) scale(1.2);
-    }
-}
-
-@keyframes rotateBorder{
-    100%{
-        transform:rotate(360deg);
-    }
-}
-
-@keyframes shineSweep{
-    0%,60%{
-        left:-100%;
-    }
-    100%{
-        left:160%;
-    }
-}
-
-@keyframes radarPing{
-    75%,100%{
-        transform:scale(2.5);
-        opacity:0;
-    }
-}
-
-@keyframes textShimmer{
-    to{
-        background-position:200% center;
-    }
-}
-
-@keyframes spinRing{
-    from{
-        transform:translate(-50%,-50%) rotate(0);
-    }
-    to{
-        transform:translate(-50%,-50%) rotate(360deg);
-    }
-}
-
-@keyframes blink{
-    50%{
-        opacity:0;
-    }
-}
-
-@keyframes lookAround{
-    25%{
-        transform:translateX(-3px);
-    }
-    75%{
-        transform:translateX(3px);
-    }
-}
-
-@keyframes indeterminate{
-    0%{
-        transform:translateX(-120%);
-    }
-    100%{
-        transform:translateX(320%);
-    }
-}
-
-@keyframes cardEntrance{
-    from{
-        opacity:0;
-        transform:translateY(30px);
-    }
-    to{
-        opacity:1;
-    }
-}
-
-@media(max-width:600px){
-
-.card{
-    padding:25px;
-}
-
-.message{
-    font-size:1.5rem;
-}
-
-.stat-item{
-    min-width:95px;
-}
-
-}
-</style>
+<script src="script.js" defer></script>
 </head>
 
 <body>
 
-<canvas id="bg-canvas"></canvas>
+<!-- LOADING SCREEN -->
+
+<div id="loader">
+    <div class="loader-content">
+        <div class="loader-logo">MTT<span>.</span></div>
+        <div class="loader-line">
+            <div class="loader-fill"></div>
+        </div>
+        <p>INITIALIZING EXPERIENCE</p>
+    </div>
+</div>
+
+<!-- BACKGROUND -->
+
+<canvas id="network"></canvas>
+
+<div class="aurora aurora-one"></div>
+<div class="aurora aurora-two"></div>
+<div class="aurora aurora-three"></div>
+
+<div class="grid-background"></div>
 
 <div id="cursor-glow"></div>
 
-<div class="glow glow-1"></div>
-<div class="glow glow-2"></div>
+<!-- MAIN -->
 
-<div class="card-wrapper" id="tilt-card">
+<main class="main-wrapper">
 
-    <div class="card">
+    <!-- NAVIGATION -->
 
-        <div class="orbit-ring"></div>
+    <header class="navbar">
 
-        <div class="badge">
-            <span class="radar-dot"></span>
-            <span>STATUS: IN PROGRESS</span>
+        <a href="#home" class="brand">
+            <div class="brand-icon">M</div>
+
+            <div class="brand-text">
+                <strong>MTT MANAGEMENT</strong>
+                <small>DIGITAL EXPERIENCE</small>
+            </div>
+        </a>
+
+        <div class="nav-right">
+
+            <div class="live-clock">
+                <span class="clock-dot"></span>
+                <span id="clock">00:00:00</span>
+                <span>WIB</span>
+            </div>
+
+            <button
+                id="theme-toggle"
+                class="theme-button"
+                type="button"
+                aria-label="Ganti tema"
+                aria-pressed="false"
+            >
+                ☀
+            </button>
+
         </div>
 
-        <h1 class="message">
-            ON GOING <span class="eyes">👀</span>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="status-badge">
+            <span class="pulse-dot"></span>
+            DEVELOPMENT IN PROGRESS
+            <span class="badge-arrow">↗</span>
+        </div>
+
+        <!-- HOLOGRAM -->
+
+        <div class="hologram">
+
+            <div class="hologram-glow"></div>
+
+            <div class="ring ring-one"></div>
+            <div class="ring ring-two"></div>
+            <div class="ring ring-three"></div>
+
+            <div class="orb">
+                <div class="orb-inner"></div>
+            </div>
+
+            <div class="orb-center"></div>
+
+        </div>
+
+        <div class="hero-label">
+            THE NEXT GENERATION EXPERIENCE
+        </div>
+
+        <h1>
+            SOMETHING
+            <span>EXTRAORDINARY</span>
+            IS COMING.
         </h1>
 
-        <div class="subtext-box">
-            <span id="typewriter"></span>
-            <span class="cursor"></span>
+        <p class="hero-description">
+            We're building something beyond ordinary.
+            A new digital experience is on its way.
+        </p>
+
+        <div class="typing-wrapper">
+            <span class="terminal-symbol">›</span>
+            <span id="typing-text"></span>
+            <span class="typing-cursor"></span>
         </div>
 
-        <div class="stats">
+        <div class="hero-actions">
 
-            <div class="stat-item">
-                <span>👁</span>
-                <strong>1248</strong>
-                <small>Views</small>
+            <a href="#status" class="primary-button">
+                Explore Status
+                <span>↗</span>
+            </a>
+
+            <a href="#launch" class="secondary-button">
+                Launch Countdown
+                <span>↓</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- STATUS -->
+
+    <section class="section" id="status">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">SYSTEM OVERVIEW</span>
+                <h2>Development Status<span>.</span></h2>
             </div>
 
-            <div class="stat-item">
-                <span>⚡</span>
-                <strong>ONLINE</strong>
-                <small>Status</small>
+            <span class="section-tag">BUILD 3.0</span>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon">◈</span>
+                    <span class="stat-arrow">↗</span>
+                </div>
+
+                <div class="stat-value">ACTIVE</div>
+                <div class="stat-label">Development Phase</div>
+
+                <div class="stat-bottom">
+                    <span class="mini-dot"></span>
+                    Work in progress
+                </div>
             </div>
 
-            <div class="stat-item">
-                <span>🚀</span>
-                <strong>IN REPAIR</strong>
-                <small>Build</small>
-            </div>
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon">⌘</span>
+                    <span class="stat-arrow">↗</span>
+                </div>
 
-        </div>
+                <div class="stat-value">V3.0</div>
+                <div class="stat-label">Website Version</div>
 
-        <div class="footer-info">
-            Build Version 2.0 • Last Updated 2025
-        </div>
-
-        <div class="progress-track">
-            <div class="progress-bar"></div>
-        </div>
-
-    </div>
-
-</div>
-
-<script>
-
-/* TYPEWRITER */
-
-const texts = [
-"Ditunggu aja ya 🚀",
-"Nanti akan ada gebrakan 🔥",
-"Terima kasih sudah menunggu ✨",
-"Preparing Something Awesome ⚡"
-];
-
-let textIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-const typewriter = document.getElementById("typewriter");
-
-function typeEffect(){
-
-    const current = texts[textIndex];
-
-    typewriter.textContent = deleting
-    ? current.substring(0,charIndex--)
-    : current.substring(0,charIndex++);
-
-    let speed = deleting ? 40 : 70;
-
-    if(!deleting && charIndex === current.length + 1){
-        deleting = true;
-        speed = 1800;
-    }
-
-    else if(deleting && charIndex < 0){
-        deleting = false;
-        textIndex = (textIndex + 1) % texts.length;
-        speed = 500;
-    }
-
-    setTimeout(typeEffect,speed);
-}
-
-typeEffect();
-
-/* CURSOR GLOW */
-
-const glow = document.getElementById("cursor-glow");
-
-document.addEventListener("mousemove",(e)=>{
-    glow.style.left = e.clientX + "px";
-    glow.style.top = e.clientY + "px";
-});
-
-/* TILT */
-
-const card = document.getElementById("tilt-card");
-
-document.addEventListener("mousemove",(e)=>{
-
-    const x =
-    (window.innerWidth/2 - e.clientX)/35;
-
-    const y =
-    (window.innerHeight/2 - e.clientY)/35;
-
-    card.style.transform =
-    `rotateY(${-x}deg) rotateX(${y}deg)`;
-
-});
-
-document.addEventListener("mouseleave",()=>{
-    card.style.transform =
-    `rotateY(0deg) rotateX(0deg)`;
-});
-
-/* PARTICLES */
-
-const canvas = document.getElementById("bg-canvas");
-const ctx = canvas.getContext("2d");
-
-canvas.width = innerWidth;
-canvas.height = innerHeight;
-
-window.addEventListener("resize",()=>{
-    canvas.width = innerWidth;
-    canvas.height = innerHeight;
-});
-
-let particles=[];
-
-class Particle{
-
-    constructor(){
-        this.x=Math.random()*canvas.width;
-        this.y=Math.random()*canvas.height;
-        this.vx=(Math.random()-.5)*0.4;
-        this.vy=(Math.random()-.5)*0.4;
-        this.size=Math.random()*2+1;
-    }
-
-    update(){
-
-        this.x+=this.vx;
-        this.y+=this.vy;
-
-        if(this.x<0||this.x>canvas.width)
-            this.vx*=-1;
-
-        if(this.y<0||this.y>canvas.height)
-            this.vy*=-1;
-    }
-
-    draw(){
-
-        ctx.fillStyle=
-        "rgba(125,211,252,.5)";
-
-        ctx.beginPath();
-        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
-        ctx.fill();
-    }
-}
-
-for(let i=0;i<55;i++){
-    particles.push(new Particle());
-}
-
-function animate(){
-
-    ctx.clearRect(
-        0,
-        0,
-        canvas.width,
-        canvas.height
-    );
-
-    particles.forEach((p,i)=>{
-
-        p.update();
-        p.draw();
-
-        for(let j=i+1;j<particles.length;j++){
-
-            let dx=p.x-particles[j].x;
-            let dy=p.y-particles[j].y;
-
-            let dist=Math.sqrt(dx*dx+dy*dy);
-
-            if(dist<120){
-
-                ctx.strokeStyle=
-                `rgba(56,189,248,${
-                    0.15-dist/800
-                })`;
-
-                ctx.beginPath();
-                ctx.moveTo(p.x,p.y);
-                ctx.lineTo(
-                    particles[j].x,
-                    particles[j].y
-                );
-                ctx.stroke();
-            }
-        }
-    });
-
-    requestAnimationFrame(animate);
-}
-
-animate();
-
-</script>
-
-</body>
-</html>
+          
